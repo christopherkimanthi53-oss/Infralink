@@ -189,5 +189,78 @@ footer {
     <p>Engineering for a Better Tomorrow.</p>
 </footer>
 
+<section id="calculators" style="padding:25px;background:#f1f5f9;color:#172554;font-family:Arial,sans-serif;">
+  <h2 style="text-align:center;">CivilTech Engineering Calculators</h2>
+  <p style="text-align:center;">Simple tools for civil engineering students and professionals.</p>
+
+  <div style="background:white;padding:18px;border-radius:12px;margin:15px 0;">
+    <h3>1. Stress Calculator</h3>
+    <label>Force (N)</label>
+    <input id="force" type="number" placeholder="Enter force" style="width:100%;padding:10px;">
+    <label>Area (mm²)</label>
+    <input id="area" type="number" placeholder="Enter area" style="width:100%;padding:10px;">
+    <button onclick="stressCalc()" style="padding:12px;margin-top:10px;background:#123c69;color:white;border:0;border-radius:6px;">Calculate Stress</button>
+    <p id="stressResult"></p>
+  </div>
+
+  <div style="background:white;padding:18px;border-radius:12px;margin:15px 0;">
+    <h3>2. Concrete Volume Calculator</h3>
+    <label>Length (m)</label>
+    <input id="length" type="number" placeholder="Length" style="width:100%;padding:10px;">
+    <label>Width (m)</label>
+    <input id="width" type="number" placeholder="Width" style="width:100%;padding:10px;">
+    <label>Depth (m)</label>
+    <input id="depth" type="number" placeholder="Depth" style="width:100%;padding:10px;">
+    <button onclick="volumeCalc()" style="padding:12px;margin-top:10px;background:#123c69;color:white;border:0;border-radius:6px;">Calculate Volume</button>
+    <p id="volumeResult"></p>
+  </div>
+
+  <div style="background:white;padding:18px;border-radius:12px;margin:15px 0;">
+    <h3>3. Strain Calculator</h3>
+    <label>Change in Length (mm)</label>
+    <input id="change" type="number" placeholder="Change in length" style="width:100%;padding:10px;">
+    <label>Original Length (mm)</label>
+    <input id="original" type="number" placeholder="Original length" style="width:100%;padding:10px;">
+    <button onclick="strainCalc()" style="padding:12px;margin-top:10px;background:#123c69;color:white;border:0;border-radius:6px;">Calculate Strain</button>
+    <p id="strainResult"></p>
+  </div>
+</section>
+
+<script>
+function stressCalc() {
+  let f = Number(document.getElementById("force").value);
+  let a = Number(document.getElementById("area").value);
+  if (f < 0 || a <= 0 || !a || !Number.isFinite(f)) {
+    document.getElementById("stressResult").innerText = "Enter valid values.";
+    return;
+  }
+  document.getElementById("stressResult").innerText =
+    "Stress = " + (f/a).toFixed(3) + " N/mm² (MPa)";
+}
+
+function volumeCalc() {
+  let l = Number(document.getElementById("length").value);
+  let w = Number(document.getElementById("width").value);
+  let d = Number(document.getElementById("depth").value);
+  if (l <= 0 || w <= 0 || d <= 0) {
+    document.getElementById("volumeResult").innerText = "Enter valid positive dimensions.";
+    return;
+  }
+  document.getElementById("volumeResult").innerText =
+    "Concrete Volume = " + (l*w*d).toFixed(3) + " m³";
+}
+
+function strainCalc() {
+  let c = Number(document.getElementById("change").value);
+  let o = Number(document.getElementById("original").value);
+  if (c < 0 || o <= 0 || !Number.isFinite(c)) {
+    document.getElementById("strainResult").innerText = "Enter valid values.";
+    return;
+  }
+  document.getElementById("strainResult").innerText =
+    "Strain = " + (c/o).toFixed(6);
+}
+</script>
+
 </body>
 </html>
